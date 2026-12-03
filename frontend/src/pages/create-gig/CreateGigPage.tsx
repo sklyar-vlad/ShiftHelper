@@ -304,7 +304,7 @@ export function GigForm({
     : "Опубликовать";
 
   return (
-    <section className="create-gig">
+    <section className={gig ? "create-gig create-gig-edit" : "create-gig"}>
       <header className="page-heading">
         <h1 id="create-gig-title">
           {gig ? "Изменение условий" : "Новое задание"}
@@ -633,6 +633,11 @@ export function GigForm({
               />
               Нужен самозанятый с чеком
             </label>
+            {watch("requiresSelfEmployed") && (
+              <p className="small muted gig-payment-hint">
+                Исполнитель оформит чек в «Мой налог» после получения оплаты.
+              </p>
+            )}
             {errors.requiresSelfEmployed && (
               <p className="field-error" id="requiresSelfEmployed-error">
                 {errors.requiresSelfEmployed.message}

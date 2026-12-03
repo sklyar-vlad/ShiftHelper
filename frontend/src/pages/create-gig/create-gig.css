@@ -57,15 +57,20 @@
   color: var(--muted);
   background: #f2f4f5;
 }
+.create-gig-edit form {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
 .gig-payment {
   min-width: 0;
   margin: 0 0 16px;
-  padding: 14px 16px 16px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  padding: 0;
+  border: 0;
 }
 .gig-payment legend {
-  padding-inline: 5px;
+  margin-bottom: 12px;
+  padding: 0;
   font-size: 15px;
   font-weight: 600;
 }
@@ -92,6 +97,9 @@
   height: 18px;
   margin: 0;
   accent-color: var(--green);
+}
+.gig-payment-hint {
+  margin: 0;
 }
 
 .date-time-field {

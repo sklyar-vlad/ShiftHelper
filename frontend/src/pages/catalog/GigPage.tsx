@@ -16,6 +16,7 @@ import { ReviewPanel } from "@/entities/review/ReviewPanel";
 import { useSession } from "@/shared/model/session";
 import { ApplicationPanel } from "./ApplicationPanel";
 import { WorkProgress } from "./WorkProgress";
+import { NpdPayment } from "./NpdPayment";
 import "./catalog.css";
 
 function CopyGigLink({ gigId }: { gigId: string }) {
@@ -170,10 +171,22 @@ export function GigPage() {
               </p>
             </section>
           )}
-          <p className="notice">
+          <p className="gig-text">
             <strong>Оплата.</strong> {formatGigPayment(query.data)}. Расчёт
             напрямую между заказчиком и исполнителем.
           </p>
+          {query.data.requiresSelfEmployed &&
+            query.data.selectedWorker &&
+            ["in_progress", "awaiting_confirmation", "completed"].includes(
+              query.data.status,
+            ) &&
+            (session.user?.id === query.data.customer.id ||
+              session.user?.id === query.data.selectedWorker.id) && (
+              <NpdPayment
+                key={session.user.id}
+                customer={session.user.id === query.data.customer.id}
+              />
+            )}
           {session.user?.id !== query.data.customer.id && (
             <ReportAction
               viewerId={session.user?.id}

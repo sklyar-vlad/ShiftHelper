@@ -278,6 +278,30 @@
 .gig-application > h2 {
   margin-top: 24px;
 }
+.gig-npd-check {
+  margin-bottom: 20px;
+}
+.gig-npd-check summary {
+  width: fit-content;
+  min-height: 44px;
+  padding-block: 10px;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.gig-npd-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.gig-npd-fields .form-field {
+  flex: 1 1 180px;
+  max-width: 260px;
+  margin: 0;
+}
 @media (max-width: 767px) {
   .catalog-filters {
     padding: 20px;
