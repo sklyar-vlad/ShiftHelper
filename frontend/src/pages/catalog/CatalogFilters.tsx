@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { CityInput } from "@/shared/ui/CityInput";
 import type { GigCategory } from "@/shared/api/generated/api";
+import { CatalogPayRange } from "./CatalogPayRange";
 import {
   catalogQuery,
   sortLabels,
@@ -28,29 +29,13 @@ export function CatalogFilters({
   const [errors, setErrors] = useState<FilterErrors>({});
   const [expanded, setExpanded] = useState(false);
   const change = (key: keyof Filters, value: string) =>
-    setDraft({ ...draft, [key]: value });
+    setDraft((previous) => ({ ...previous, [key]: value }));
   const error = (key: keyof Filters) =>
     errors[key] && (
       <span id={`filter-${key}-error`} className="field-error" role="alert">
         {errors[key]}
       </span>
     );
-  const input = (key: keyof Filters, label: string, type = "text") => (
-    <div>
-      <label htmlFor={`filter-${key}`}>{label}</label>
-      <input
-        id={`filter-${key}`}
-        name={key}
-        type={type}
-        inputMode={key.endsWith("Pay") ? "decimal" : undefined}
-        value={draft[key]}
-        onChange={(event) => change(key, event.target.value)}
-        aria-invalid={!!errors[key]}
-        aria-describedby={errors[key] ? `filter-${key}-error` : undefined}
-      />
-      {error(key)}
-    </div>
-  );
   const select = (
     key: "duration" | "sort",
     label: string,
@@ -170,8 +155,14 @@ export function CatalogFilters({
           {error("category")}
         </div>
         {select("sort", "Сортировка", sortLabels)}
-        {input("minPay", "Оплата от, ₽")}
-        {input("maxPay", "Оплата до, ₽")}
+        <CatalogPayRange
+          minPay={draft.minPay}
+          maxPay={draft.maxPay}
+          errors={errors}
+          onChange={(minPay, maxPay) =>
+            setDraft((previous) => ({ ...previous, minPay, maxPay }))
+          }
+        />
         <DatePicker
           label="Начало от"
           value={draft.dateFrom}

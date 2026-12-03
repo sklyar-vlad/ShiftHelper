@@ -67,20 +67,28 @@
 .password-input {
   position: relative;
 }
-.password-input input {
-  padding-right: 86px;
+.form-field .password-input input {
+  padding-right: 54px;
 }
 .password-input button {
   position: absolute;
-  right: 10px;
-  top: 4px;
-  min-height: 40px;
-  padding: 0 4px;
+  inset: 0 3px 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-block: auto;
+  padding: 0;
   border: 0;
-  background: none;
-  font-size: 11px;
-  font-weight: 600;
+  border-radius: 50%;
+  background: transparent;
   color: #000;
+}
+.password-input button:hover {
+  background: var(--mint);
+}
+.password-input button:focus-visible {
+  outline-offset: -3px;
 }
 .role-picker {
   padding: 0;

@@ -44,7 +44,7 @@ export function filterUrl(filters: Filters, page = 1) {
   return `/catalog${search.size ? `?${search}` : ""}`;
 }
 
-function kopecks(value: string) {
+export function payKopecks(value: string) {
   if (!/^\d+(?:[.,]\d{1,2})?$/.test(value)) return NaN;
   const [rubles, fraction = ""] = value.replace(",", ".").split(".");
   const amount = Number(rubles) * 100 + Number(fraction.padEnd(2, "0"));
@@ -101,7 +101,7 @@ export function catalogQuery(
     ["maxPay", "maxAmountKopecks"],
   ] as const) {
     if (!filters[field].trim()) continue;
-    const amount = kopecks(filters[field].trim());
+    const amount = payKopecks(filters[field].trim());
     if (!Number.isFinite(amount))
       errors[field] =
         "От 0 до 100 000 000 ₽, не больше двух знаков после запятой.";

@@ -266,10 +266,29 @@ export function AuthPage({ mode }: { mode: "login" | "register" }) {
                 <button
                   type="button"
                   aria-label={visible ? "Скрыть пароль" : "Показать пароль"}
-                  aria-pressed={visible}
-                  onClick={() => setVisible(!visible)}
+                  aria-controls="password"
+                  onClick={() => setVisible((previous) => !previous)}
                 >
-                  {visible ? "Скрыть" : "Показать"}
+                  <svg
+                    aria-hidden="true"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    {visible ? (
+                      <path d="M3 3l18 18M10.5 6.1c.5-.1 1-.1 1.5-.1 6 0 10 6 10 6a18 18 0 0 1-3.1 3.5M6.3 7.8A18.8 18.8 0 0 0 2 12s4 6 10 6a10 10 0 0 0 4.2-.9" />
+                    ) : (
+                      <>
+                        <path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Z" />
+                        <circle cx="12" cy="12" r="3" />
+                      </>
+                    )}
+                  </svg>
                 </button>
               </div>
               {errors.password ? (

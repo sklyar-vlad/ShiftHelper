@@ -274,6 +274,30 @@ it("applies drafts together, validates ranges, keeps filters on paging and remov
   );
 });
 
+it("applies a slider bound without rounding the manually entered other bound", async () => {
+  const fetch = vi.fn(async () =>
+    json({ items: [gig], page: 1, pageSize: 20, total: 1 }),
+  );
+  stubFetch(fetch);
+  const router = mount("/catalog?maxPay=5000,50");
+  await screen.findByRole("link", { name: gig.title });
+
+  fireEvent.change(screen.getByRole("slider", { name: /Минимальная оплата/ }), {
+    target: { value: "1250" },
+  });
+  expect(
+    screen.getByRole<HTMLInputElement>("textbox", { name: "Оплата от, ₽" })
+      .value,
+  ).toBe("1250");
+  expect(fetch).toHaveBeenCalledTimes(1);
+
+  fireEvent.submit(screen.getByRole("form", { name: "Поиск подработок" }));
+  await waitFor(() => expect(fetch).toHaveBeenCalledTimes(2));
+  const search = new URLSearchParams(router.state.location.search);
+  expect(search.get("minPay")).toBe("1250");
+  expect(search.get("maxPay")).toBe("5000,50");
+});
+
 it.each([
   "minPay=10&maxPay=1",
   "dateFrom=2028-03-01&dateTo=2028-02-29",
