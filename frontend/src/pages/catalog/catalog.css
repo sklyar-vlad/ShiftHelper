@@ -19,7 +19,7 @@
   font-size: 13px;
   font-weight: 600;
 }
-.catalog-filters input,
+.catalog-filters input:not([type="range"]),
 .catalog-filters select {
   display: block;
   width: 100%;
@@ -43,6 +43,64 @@
   padding-top: 24px;
   margin-top: 24px;
   border-top: 1px solid var(--line);
+}
+.catalog-pay-range {
+  grid-column: 1 / -1;
+}
+.catalog-pay-amounts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 180px));
+  justify-content: space-between;
+  gap: 12px;
+}
+.catalog-pay-track {
+  position: relative;
+  height: 44px;
+  margin: 4px 14px 0;
+  touch-action: none;
+  cursor: pointer;
+}
+.catalog-pay-track::before,
+.catalog-pay-fill::before {
+  position: absolute;
+  inset: calc(50% - 3px) 0 auto;
+  height: 6px;
+  border-radius: 999px;
+  background: #c4d2c8;
+  content: "";
+}
+.catalog-pay-fill {
+  pointer-events: none;
+}
+.catalog-pay-fill::before {
+  background: var(--green);
+}
+.catalog-pay-thumb {
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: grab;
+}
+.catalog-pay-thumb::before {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--green);
+  border-radius: 50%;
+  background: white;
+  content: "";
+}
+.catalog-pay-thumb[data-hovered]::before,
+.catalog-pay-thumb[data-dragging]::before {
+  background: var(--accent);
+}
+.catalog-pay-thumb[data-dragging] {
+  cursor: grabbing;
+}
+.catalog-pay-thumb[data-focus-visible]::before {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
 }
 .catalog-filter-help {
   align-self: end;
@@ -248,7 +306,7 @@
   .catalog-filter-options[data-expanded="false"] {
     display: none;
   }
-  .catalog-filters input,
+  .catalog-filters input:not([type="range"]),
   .catalog-filters select {
     font-size: 16px;
   }
