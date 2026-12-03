@@ -90,6 +90,8 @@ func TestMVPMigration(t *testing.T) {
 		{"reversed dates", "UPDATE gigs SET ends_at = starts_at", "23514"},
 		{"invalid gig status", "UPDATE gigs SET status = 'draft'", "23514"},
 		{"invalid work stage", "UPDATE gigs SET work_stage = 'done'", "23514"},
+		{"invalid payment timing", "UPDATE gigs SET payment_timing = 'today'", "23514"},
+		{"invalid payment method", "UPDATE gigs SET payment_method = 'wallet'", "23514"},
 		{"hide active gig", "UPDATE gigs SET hidden_from_customer = true", "23514"},
 		{"missing customer", "UPDATE gigs SET customer_id = gen_random_uuid()", "23503"},
 		{"missing applicant", "UPDATE applications SET worker_id = gen_random_uuid()", "23503"},
@@ -127,6 +129,14 @@ func TestMVPMigration(t *testing.T) {
 		t.Fatalf("valid lifecycle: %v", err)
 	}
 	run("down")
+	var paymentColumnsRemoved bool
+	if err := pool.QueryRow(ctx, `SELECT NOT EXISTS (
+		SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = 'gigs'
+		AND column_name IN ('payment_timing', 'payment_method', 'requires_self_employed')
+	)`).Scan(&paymentColumnsRemoved); err != nil || !paymentColumnsRemoved {
+		t.Fatalf("payment terms columns were not removed: %v", err)
+	}
+	run("down")
 	var stage string
 	if err := pool.QueryRow(ctx, "SELECT work_stage FROM gigs LIMIT 1").Scan(&stage); err == nil {
 		t.Fatal("work stage column was not removed")
@@ -153,9 +163,11 @@ func TestMVPMigration(t *testing.T) {
 	run("up")
 	var legacyCancellation bool
 	if err := pool.QueryRow(ctx, `SELECT cancellation_reason IS NULL AND cancellation_comment = '' AND point IS NULL AND NOT hidden_from_customer AND work_stage = 'assigned'
+		AND payment_timing = 'by_agreement' AND payment_method = 'by_agreement' AND NOT requires_self_employed
 		FROM gigs WHERE title = 'Legacy cancellation'`).Scan(&legacyCancellation); err != nil || !legacyCancellation {
 		t.Fatalf("legacy cancellation was not preserved: %v", err)
 	}
+	run("down")
 	run("down")
 	run("down")
 	run("down")

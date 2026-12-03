@@ -61,6 +61,7 @@ const detailSQL = profilesSQL + ` SELECT ` + summaryJSON + ` || jsonb_build_obje
  (SELECT contact FROM users WHERE id = CASE WHEN g.customer_id = $2::uuid THEN g.selected_worker_id
  WHEN g.selected_worker_id = $2::uuid THEN g.customer_id END) END,
  'description', g.description, 'requirements', g.requirements, 'address', g.address, 'point', g.point,
+ 'paymentTiming', g.payment_timing, 'paymentMethod', g.payment_method, 'requiresSelfEmployed', g.requires_self_employed,
     'submittedAt', g.submitted_at, 'completedAt', g.completed_at, 'cancelledAt', g.cancelled_at,
     'myApplication', (SELECT ` + applicationJSON + `
         FROM applications a JOIN profiles applicant ON applicant.id = a.worker_id

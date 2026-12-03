@@ -1,4 +1,5 @@
 import { CategoryName } from "@/entities/gig/GigCategory";
+import { formatGigPayment } from "@/entities/gig/paymentTerms";
 import { GigPointAttribution } from "@/entities/gig/GigPointAttribution";
 import { useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -141,6 +142,27 @@ export function TermsPanel({
                 </dd>
               </div>
             )}
+            <div>
+              <dt>Условия оплаты</dt>
+              <dd>
+                <span className="small muted">Сейчас</span>
+                <p className="gig-text">{formatGigPayment(gig)}</p>
+              </dd>
+              <dd>
+                <span className="small muted">Предлагается</span>
+                <p className="gig-text">
+                  {formatGigPayment({
+                    paymentTiming:
+                      change.terms.paymentTiming ?? gig.paymentTiming,
+                    paymentMethod:
+                      change.terms.paymentMethod ?? gig.paymentMethod,
+                    requiresSelfEmployed:
+                      change.terms.requiresSelfEmployed ??
+                      gig.requiresSelfEmployed,
+                  })}
+                </p>
+              </dd>
+            </div>
             {(Object.keys(labels) as (keyof typeof labels)[]).map((key) => {
               const display = (value: string | number) =>
                 key === "amountKopecks"

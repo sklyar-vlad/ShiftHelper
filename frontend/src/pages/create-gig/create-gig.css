@@ -39,7 +39,7 @@
   }
 }
 
-.category-field select {
+.create-gig select {
   width: 100%;
   min-height: 48px;
   padding: 12px 14px;
@@ -49,13 +49,49 @@
   background: #fff;
   font: inherit;
 }
-.category-field select:focus-visible {
+.create-gig select:focus-visible {
   outline: 3px solid var(--green);
   outline-offset: 3px;
 }
-.category-field select:disabled {
+.create-gig select:disabled {
   color: var(--muted);
   background: #f2f4f5;
+}
+.gig-payment {
+  min-width: 0;
+  margin: 0 0 16px;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.gig-payment legend {
+  padding-inline: 5px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.gig-payment-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+}
+.gig-payment-options .form-field {
+  margin-bottom: 0;
+}
+.gig-payment-receipt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  min-height: 44px;
+  margin-top: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.gig-payment-receipt input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--green);
 }
 
 .date-time-field {

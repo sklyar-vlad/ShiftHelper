@@ -255,10 +255,22 @@ it("publishes exact money and timezone dates, then opens the new gig", async () 
   fireEvent.change(screen.getByLabelText("Категория"), {
     target: { value: "moving" },
   });
+  fireEvent.change(screen.getByLabelText("Когда оплатить"), {
+    target: { value: "advance_and_balance" },
+  });
+  fireEvent.change(screen.getByLabelText("Способ оплаты"), {
+    target: { value: "bank_transfer" },
+  });
+  fireEvent.click(
+    screen.getByRole("checkbox", { name: "Нужен самозанятый с чеком" }),
+  );
   submit();
   await screen.findByRole("heading", { name: "Опубликовано" });
   const input = JSON.parse(send.mock.calls[0][0].body as string);
   expect(input.amountKopecks).toBe(29);
+  expect(input.paymentTiming).toBe("advance_and_balance");
+  expect(input.paymentMethod).toBe("bank_transfer");
+  expect(input.requiresSelfEmployed).toBe(true);
   expect(input.category).toBe("moving");
   expect(input.title).toBe("Помочь с переездом");
   expect(input.requirements).toBe("");

@@ -320,7 +320,34 @@ export type GigPoint = {
   addressReference?: GigPointAddressReference;
 } | null;
 
+/**
+ * Срок расчёта напрямую между сторонами.
+ */
+export type PaymentTiming = (typeof PaymentTiming)[keyof typeof PaymentTiming];
+
+export const PaymentTiming = {
+  by_agreement: "by_agreement",
+  before_work: "before_work",
+  after_work: "after_work",
+  advance_and_balance: "advance_and_balance",
+} as const;
+
+/**
+ * Согласованный способ расчёта напрямую между сторонами.
+ */
+export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod];
+
+export const PaymentMethod = {
+  by_agreement: "by_agreement",
+  cash: "cash",
+  bank_transfer: "bank_transfer",
+} as const;
+
 export interface CreateGigRequest {
+  paymentTiming?: PaymentTiming;
+  paymentMethod?: PaymentMethod;
+  /** Заказчику нужен исполнитель со статусом самозанятого и чеком НПД. */
+  requiresSelfEmployed?: boolean;
   point?: GigPoint | null;
   category?: CategoryCode;
   /**
@@ -537,6 +564,9 @@ export interface TermsChange {
 }
 
 export interface Gig {
+  paymentTiming?: PaymentTiming;
+  paymentMethod?: PaymentMethod;
+  requiresSelfEmployed?: boolean;
   /** Отметка исполнителя, доступна только исполнителю и заказчику назначенного задания. */
   workStage?: GigWorkStage;
   /** Присутствует со значением true только у владельца, скрывшего задание. */
@@ -625,7 +655,13 @@ export interface Gig {
   myApplication: Application | null;
 }
 
+/**
+ * Отсутствующие параметры оплаты сохраняют действующие значения.
+ */
 export interface EditGigTermsRequest {
+  paymentTiming?: PaymentTiming;
+  paymentMethod?: PaymentMethod;
+  requiresSelfEmployed?: boolean;
   /** null очищает точку. Пропуск сохраняет её только при неизменных городе и адресе. */
   point?: GigPoint | null;
   category?: CategoryCode;

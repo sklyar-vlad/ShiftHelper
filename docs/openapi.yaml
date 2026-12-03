@@ -1524,6 +1524,14 @@ components:
               type: number
               minimum: -180
               maximum: 180
+    PaymentTiming:
+      type: string
+      enum: [by_agreement, before_work, after_work, advance_and_balance]
+      description: Срок расчёта напрямую между сторонами.
+    PaymentMethod:
+      type: string
+      enum: [by_agreement, cash, bank_transfer]
+      description: Согласованный способ расчёта напрямую между сторонами.
     CreateGigRequest:
       type: object
       additionalProperties: false
@@ -1537,6 +1545,13 @@ components:
       - endsAt
       - amountKopecks
       properties:
+        paymentTiming:
+          $ref: '#/components/schemas/PaymentTiming'
+        paymentMethod:
+          $ref: '#/components/schemas/PaymentMethod'
+        requiresSelfEmployed:
+          type: boolean
+          description: Заказчику нужен исполнитель со статусом самозанятого и чеком НПД.
         point:
           allOf:
             - $ref: '#/components/schemas/GigPoint'
@@ -1770,6 +1785,12 @@ components:
       - cancelledAt
       - myApplication
       properties:
+        paymentTiming:
+          $ref: '#/components/schemas/PaymentTiming'
+        paymentMethod:
+          $ref: '#/components/schemas/PaymentMethod'
+        requiresSelfEmployed:
+          type: boolean
         workStage:
           type: string
           enum: [assigned, arrived, started]
@@ -1911,6 +1932,7 @@ components:
     EditGigTermsRequest:
       type: object
       additionalProperties: false
+      description: Отсутствующие параметры оплаты сохраняют действующие значения.
       required:
       - title
       - description
@@ -1922,6 +1944,12 @@ components:
       - amountKopecks
       - termsVersion
       properties:
+        paymentTiming:
+          $ref: '#/components/schemas/PaymentTiming'
+        paymentMethod:
+          $ref: '#/components/schemas/PaymentMethod'
+        requiresSelfEmployed:
+          type: boolean
         point:
           allOf:
             - $ref: '#/components/schemas/GigPoint'

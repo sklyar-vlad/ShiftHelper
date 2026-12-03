@@ -85,6 +85,36 @@ func TestGigTerms(t *testing.T) {
 		}
 		return app.ID
 	}
+	t.Run("payment terms are optional and validated", func(t *testing.T) {
+		g := create()
+		if g.PaymentTiming != "by_agreement" || g.PaymentMethod != "by_agreement" || g.RequiresSelfEmployed {
+			t.Fatal("an omitted payment preference should default to an agreement")
+		}
+		payload := body(g)
+		delete(payload, "termsVersion")
+		payload["paymentTiming"] = "advance_and_balance"
+		payload["paymentMethod"] = "wallet"
+		payload["requiresSelfEmployed"] = true
+		expect(send("POST", "/gigs", payload, 0), 400)
+		payload["paymentMethod"] = "bank_transfer"
+		g = decode(send("POST", "/gigs", payload, 0), 201)
+		path := "/gigs/" + g.ID
+		for _, current := range []gigs.Gig{
+			g,
+			decode(send("GET", path, nil, -1), 200),
+			decode(send("PUT", path+"/terms", body(g), 0), 200),
+		} {
+			if current.PaymentTiming != "advance_and_balance" || current.PaymentMethod != "bank_transfer" || !current.RequiresSelfEmployed {
+				t.Fatal("payment terms were lost on create, read or a legacy edit")
+			}
+			g = current
+		}
+		update := body(g)
+		update["requiresSelfEmployed"] = false
+		if result := decode(send("PUT", path+"/terms", update, 0), 200); result.RequiresSelfEmployed {
+			t.Fatal("explicit false did not remove the requirement")
+		}
+	})
 	t.Run("open consent and access", func(t *testing.T) {
 		g := create()
 		path := "/gigs/" + g.ID
@@ -149,9 +179,14 @@ func TestGigTerms(t *testing.T) {
 			b := body(g)
 			b["amountKopecks"] = 200099
 			b["city"] = "Киров, Калужская область"
+			b["paymentTiming"] = "after_work"
+			b["paymentMethod"] = "cash"
 			proposed := decode(send("PUT", path+"/terms", b, 0), 200)
-			if proposed.PendingChange == nil || !proposed.HasPendingChange || proposed.AmountKopecks != g.AmountKopecks {
+			if proposed.PendingChange == nil || !proposed.HasPendingChange || proposed.AmountKopecks != g.AmountKopecks || proposed.PaymentMethod != g.PaymentMethod || proposed.PaymentTiming != g.PaymentTiming {
 				t.Fatal("proposal changed active conditions")
+			}
+			if proposed.PendingChange.Terms.PaymentMethod == nil || *proposed.PendingChange.Terms.PaymentMethod != "cash" {
+				t.Fatal("proposal dropped the requested method")
 			}
 			route := path + "/changes/" + proposed.PendingChange.ID
 			expect(send("PUT", path+"/terms", b, 0), 409)
@@ -174,6 +209,9 @@ func TestGigTerms(t *testing.T) {
 			if action == "accept" {
 				if result.AmountKopecks != 200099 || result.TermsVersion != g.TermsVersion+1 || !result.StartsAt.Equal(past) {
 					t.Fatal("accept lost dates or amount")
+				}
+				if result.PaymentMethod != "cash" || result.PaymentTiming != "after_work" {
+					t.Fatal("accept lost payment terms")
 				}
 			} else if result.AmountKopecks != g.AmountKopecks || result.TermsVersion != g.TermsVersion {
 				t.Fatal("decline changed conditions")

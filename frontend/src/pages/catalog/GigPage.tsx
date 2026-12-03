@@ -9,6 +9,7 @@ import { GigFacts, gigStatusNames } from "@/entities/gig/GigFacts";
 import { HideCancelledGig } from "@/entities/gig/HideCancelledGig";
 import { GigPointAttribution } from "@/entities/gig/GigPointAttribution";
 import { GigPlaceWarning } from "@/entities/gig/GigPlaceWarning";
+import { formatGigPayment } from "@/entities/gig/paymentTerms";
 import { ReportAction } from "@/entities/report/ReportAction";
 import { UserCard } from "@/entities/user/UserCard";
 import { ReviewPanel } from "@/entities/review/ReviewPanel";
@@ -170,7 +171,8 @@ export function GigPage() {
             </section>
           )}
           <p className="notice">
-            Оплата — напрямую между заказчиком и исполнителем по договорённости.
+            <strong>Оплата.</strong> {formatGigPayment(query.data)}. Расчёт
+            напрямую между заказчиком и исполнителем.
           </p>
           {session.user?.id !== query.data.customer.id && (
             <ReportAction

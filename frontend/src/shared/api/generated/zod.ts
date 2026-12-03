@@ -1086,6 +1086,20 @@ export const createGigBodyEndsAtRegExp = new RegExp(
 export const createGigBodyAmountKopecksMax = 10000000000;
 
 export const CreateGigBody = zod.object({
+  paymentTiming: zod
+    .enum(["by_agreement", "before_work", "after_work", "advance_and_balance"])
+    .optional()
+    .describe("Срок расчёта напрямую между сторонами."),
+  paymentMethod: zod
+    .enum(["by_agreement", "cash", "bank_transfer"])
+    .optional()
+    .describe("Согласованный способ расчёта напрямую между сторонами."),
+  requiresSelfEmployed: zod
+    .boolean()
+    .optional()
+    .describe(
+      "Заказчику нужен исполнитель со статусом самозанятого и чеком НПД.",
+    ),
   point: zod
     .object({
       latitude: zod
@@ -1313,6 +1327,15 @@ export const createGigResponseMyApplicationOneUpdatedAtRegExp = new RegExp(
 );
 
 export const CreateGigResponse = zod.object({
+  paymentTiming: zod
+    .enum(["by_agreement", "before_work", "after_work", "advance_and_balance"])
+    .optional()
+    .describe("Срок расчёта напрямую между сторонами."),
+  paymentMethod: zod
+    .enum(["by_agreement", "cash", "bank_transfer"])
+    .optional()
+    .describe("Согласованный способ расчёта напрямую между сторонами."),
+  requiresSelfEmployed: zod.boolean().optional(),
   workStage: zod
     .enum(["assigned", "arrived", "started"])
     .optional()
@@ -1414,6 +1437,25 @@ export const CreateGigResponse = zod.object({
       id: zod.uuid(),
       termsVersion: zod.int().min(1),
       terms: zod.object({
+        paymentTiming: zod
+          .enum([
+            "by_agreement",
+            "before_work",
+            "after_work",
+            "advance_and_balance",
+          ])
+          .optional()
+          .describe("Срок расчёта напрямую между сторонами."),
+        paymentMethod: zod
+          .enum(["by_agreement", "cash", "bank_transfer"])
+          .optional()
+          .describe("Согласованный способ расчёта напрямую между сторонами."),
+        requiresSelfEmployed: zod
+          .boolean()
+          .optional()
+          .describe(
+            "Заказчику нужен исполнитель со статусом самозанятого и чеком НПД.",
+          ),
         point: zod
           .object({
             latitude: zod
@@ -1891,6 +1933,15 @@ export const getGigResponseMyApplicationOneUpdatedAtRegExp = new RegExp(
 );
 
 export const GetGigResponse = zod.object({
+  paymentTiming: zod
+    .enum(["by_agreement", "before_work", "after_work", "advance_and_balance"])
+    .optional()
+    .describe("Срок расчёта напрямую между сторонами."),
+  paymentMethod: zod
+    .enum(["by_agreement", "cash", "bank_transfer"])
+    .optional()
+    .describe("Согласованный способ расчёта напрямую между сторонами."),
+  requiresSelfEmployed: zod.boolean().optional(),
   workStage: zod
     .enum(["assigned", "arrived", "started"])
     .optional()
@@ -1992,6 +2043,25 @@ export const GetGigResponse = zod.object({
       id: zod.uuid(),
       termsVersion: zod.int().min(1),
       terms: zod.object({
+        paymentTiming: zod
+          .enum([
+            "by_agreement",
+            "before_work",
+            "after_work",
+            "advance_and_balance",
+          ])
+          .optional()
+          .describe("Срок расчёта напрямую между сторонами."),
+        paymentMethod: zod
+          .enum(["by_agreement", "cash", "bank_transfer"])
+          .optional()
+          .describe("Согласованный способ расчёта напрямую между сторонами."),
+        requiresSelfEmployed: zod
+          .boolean()
+          .optional()
+          .describe(
+            "Заказчику нужен исполнитель со статусом самозанятого и чеком НПД.",
+          ),
         point: zod
           .object({
             latitude: zod
@@ -2475,6 +2545,15 @@ export const cancelGigResponseMyApplicationOneUpdatedAtRegExp = new RegExp(
 );
 
 export const CancelGigResponse = zod.object({
+  paymentTiming: zod
+    .enum(["by_agreement", "before_work", "after_work", "advance_and_balance"])
+    .optional()
+    .describe("Срок расчёта напрямую между сторонами."),
+  paymentMethod: zod
+    .enum(["by_agreement", "cash", "bank_transfer"])
+    .optional()
+    .describe("Согласованный способ расчёта напрямую между сторонами."),
+  requiresSelfEmployed: zod.boolean().optional(),
   workStage: zod
     .enum(["assigned", "arrived", "started"])
     .optional()
@@ -2576,6 +2655,25 @@ export const CancelGigResponse = zod.object({
       id: zod.uuid(),
       termsVersion: zod.int().min(1),
       terms: zod.object({
+        paymentTiming: zod
+          .enum([
+            "by_agreement",
+            "before_work",
+            "after_work",
+            "advance_and_balance",
+          ])
+          .optional()
+          .describe("Срок расчёта напрямую между сторонами."),
+        paymentMethod: zod
+          .enum(["by_agreement", "cash", "bank_transfer"])
+          .optional()
+          .describe("Согласованный способ расчёта напрямую между сторонами."),
+        requiresSelfEmployed: zod
+          .boolean()
+          .optional()
+          .describe(
+            "Заказчику нужен исполнитель со статусом самозанятого и чеком НПД.",
+          ),
         point: zod
           .object({
             latitude: zod
@@ -3067,6 +3165,15 @@ export const submitGigResponseMyApplicationOneUpdatedAtRegExp = new RegExp(
 );
 
 export const SubmitGigResponse = zod.object({
+  paymentTiming: zod
+    .enum(["by_agreement", "before_work", "after_work", "advance_and_balance"])
+    .optional()
+    .describe("Срок расчёта напрямую между сторонами."),
+  paymentMethod: zod
+    .enum(["by_agreement", "cash", "bank_transfer"])
+    .optional()
+    .describe("Согласованный способ расчёта напрямую между сторонами."),
+  requiresSelfEmployed: zod.boolean().optional(),
   workStage: zod
     .enum(["assigned", "arrived", "started"])
     .optional()
@@ -3168,6 +3275,25 @@ export const SubmitGigResponse = zod.object({
       id: zod.uuid(),
       termsVersion: zod.int().min(1),
       terms: zod.object({
+        paymentTiming: zod
+          .enum([
+            "by_agreement",
+            "before_work",
+            "after_work",
+            "advance_and_balance",
+          ])
+          .optional()
+          .describe("Срок расчёта напрямую между сторонами."),
+        paymentMethod: zod
+          .enum(["by_agreement", "cash", "bank_transfer"])
+          .optional()
+          .describe("Согласованный способ расчёта напрямую между сторонами."),
+        requiresSelfEmployed: zod
+          .boolean()
+          .optional()
+          .describe(
+            "Заказчику нужен исполнитель со статусом самозанятого и чеком НПД.",
+          ),
         point: zod
           .object({
             latitude: zod
@@ -3645,6 +3771,15 @@ export const confirmGigResponseMyApplicationOneUpdatedAtRegExp = new RegExp(
 );
 
 export const ConfirmGigResponse = zod.object({
+  paymentTiming: zod
+    .enum(["by_agreement", "before_work", "after_work", "advance_and_balance"])
+    .optional()
+    .describe("Срок расчёта напрямую между сторонами."),
+  paymentMethod: zod
+    .enum(["by_agreement", "cash", "bank_transfer"])
+    .optional()
+    .describe("Согласованный способ расчёта напрямую между сторонами."),
+  requiresSelfEmployed: zod.boolean().optional(),
   workStage: zod
     .enum(["assigned", "arrived", "started"])
     .optional()
@@ -3746,6 +3881,25 @@ export const ConfirmGigResponse = zod.object({
       id: zod.uuid(),
       termsVersion: zod.int().min(1),
       terms: zod.object({
+        paymentTiming: zod
+          .enum([
+            "by_agreement",
+            "before_work",
+            "after_work",
+            "advance_and_balance",
+          ])
+          .optional()
+          .describe("Срок расчёта напрямую между сторонами."),
+        paymentMethod: zod
+          .enum(["by_agreement", "cash", "bank_transfer"])
+          .optional()
+          .describe("Согласованный способ расчёта напрямую между сторонами."),
+        requiresSelfEmployed: zod
+          .boolean()
+          .optional()
+          .describe(
+            "Заказчику нужен исполнитель со статусом самозанятого и чеком НПД.",
+          ),
         point: zod
           .object({
             latitude: zod
@@ -4506,6 +4660,15 @@ export const selectApplicationResponseMyApplicationOneUpdatedAtRegExp =
   );
 
 export const SelectApplicationResponse = zod.object({
+  paymentTiming: zod
+    .enum(["by_agreement", "before_work", "after_work", "advance_and_balance"])
+    .optional()
+    .describe("Срок расчёта напрямую между сторонами."),
+  paymentMethod: zod
+    .enum(["by_agreement", "cash", "bank_transfer"])
+    .optional()
+    .describe("Согласованный способ расчёта напрямую между сторонами."),
+  requiresSelfEmployed: zod.boolean().optional(),
   workStage: zod
     .enum(["assigned", "arrived", "started"])
     .optional()
@@ -4609,6 +4772,25 @@ export const SelectApplicationResponse = zod.object({
       id: zod.uuid(),
       termsVersion: zod.int().min(1),
       terms: zod.object({
+        paymentTiming: zod
+          .enum([
+            "by_agreement",
+            "before_work",
+            "after_work",
+            "advance_and_balance",
+          ])
+          .optional()
+          .describe("Срок расчёта напрямую между сторонами."),
+        paymentMethod: zod
+          .enum(["by_agreement", "cash", "bank_transfer"])
+          .optional()
+          .describe("Согласованный способ расчёта напрямую между сторонами."),
+        requiresSelfEmployed: zod
+          .boolean()
+          .optional()
+          .describe(
+            "Заказчику нужен исполнитель со статусом самозанятого и чеком НПД.",
+          ),
         point: zod
           .object({
             latitude: zod
@@ -5929,95 +6111,111 @@ export const editGigTermsBodyEndsAtRegExp = new RegExp(
 );
 export const editGigTermsBodyAmountKopecksMax = 10000000000;
 
-export const EditGigTermsBody = zod.object({
-  point: zod
-    .object({
-      latitude: zod
-        .number()
-        .min(editGigTermsBodyPointOneLatitudeMin)
-        .max(editGigTermsBodyPointOneLatitudeMax),
-      longitude: zod
-        .number()
-        .min(editGigTermsBodyPointOneLongitudeMin)
-        .max(editGigTermsBodyPointOneLongitudeMax),
-      source: zod
-        .enum(["manual", "geoapify"])
-        .default(editGigTermsBodyPointOneSourceDefault),
-      attribution: zod
-        .string()
-        .max(editGigTermsBodyPointOneAttributionMax)
-        .optional(),
-      addressReference: zod
-        .object({
-          latitude: zod
-            .number()
-            .min(editGigTermsBodyPointOneAddressReferenceLatitudeMin)
-            .max(editGigTermsBodyPointOneAddressReferenceLatitudeMax),
-          longitude: zod
-            .number()
-            .min(editGigTermsBodyPointOneAddressReferenceLongitudeMin)
-            .max(editGigTermsBodyPointOneAddressReferenceLongitudeMax),
-        })
-        .optional()
-        .describe(
-          "Координаты исходного адреса из Geoapify до перемещения метки. Отсутствуют у точек без известного исходного адреса.",
-        ),
-    })
-    .nullable()
-    .describe(
-      "Подтверждённая точка WGS84. Для Geoapify обязательна атрибуция источника.",
-    )
-    .optional()
-    .describe(
-      "null очищает точку. Пропуск сохраняет её только при неизменных городе и адресе.",
-    ),
-  category: zod
-    .enum([
-      "repair",
-      "electrical",
-      "plumbing",
-      "cleaning",
-      "moving",
-      "delivery",
-      "retail",
-      "warehouse",
-      "events",
-      "other",
-    ])
-    .optional()
-    .describe(
-      "Код из GET /gig-categories. При создании отсутствие означает other; при правке или принятии старого предложения отсутствие сохраняет текущую категорию. Явный null, пустой или неизвестный код недопустим.",
-    ),
-  title: zod.string().min(1).max(editGigTermsBodyTitleMax),
-  description: zod.string().min(1).max(editGigTermsBodyDescriptionMax),
-  requirements: zod
-    .string()
-    .min(editGigTermsBodyRequirementsMin)
-    .max(editGigTermsBodyRequirementsMax)
-    .describe(
-      "Обязательное поле; пустая строка означает отсутствие дополнительных требований.",
-    ),
-  city: zod.string().min(1).max(editGigTermsBodyCityMax),
-  address: zod.string().min(1).max(editGigTermsBodyAddressMax),
-  startsAt: zod.iso
-    .datetime({ offset: true })
-    .regex(editGigTermsBodyStartsAtRegExp)
-    .describe(
-      "Будущее начало либо неизменённое текущее начало, даже если оно в прошлом.",
-    ),
-  endsAt: zod.iso
-    .datetime({ offset: true })
-    .regex(editGigTermsBodyEndsAtRegExp)
-    .describe("Строго позже startsAt."),
-  amountKopecks: zod
-    .int()
-    .min(1)
-    .max(editGigTermsBodyAmountKopecksMax)
-    .describe(
-      "Фиксированная сумма за всё задание, RUB в копейках (не ставка за час).",
-    ),
-  termsVersion: zod.int().min(1),
-});
+export const EditGigTermsBody = zod
+  .object({
+    paymentTiming: zod
+      .enum([
+        "by_agreement",
+        "before_work",
+        "after_work",
+        "advance_and_balance",
+      ])
+      .optional()
+      .describe("Срок расчёта напрямую между сторонами."),
+    paymentMethod: zod
+      .enum(["by_agreement", "cash", "bank_transfer"])
+      .optional()
+      .describe("Согласованный способ расчёта напрямую между сторонами."),
+    requiresSelfEmployed: zod.boolean().optional(),
+    point: zod
+      .object({
+        latitude: zod
+          .number()
+          .min(editGigTermsBodyPointOneLatitudeMin)
+          .max(editGigTermsBodyPointOneLatitudeMax),
+        longitude: zod
+          .number()
+          .min(editGigTermsBodyPointOneLongitudeMin)
+          .max(editGigTermsBodyPointOneLongitudeMax),
+        source: zod
+          .enum(["manual", "geoapify"])
+          .default(editGigTermsBodyPointOneSourceDefault),
+        attribution: zod
+          .string()
+          .max(editGigTermsBodyPointOneAttributionMax)
+          .optional(),
+        addressReference: zod
+          .object({
+            latitude: zod
+              .number()
+              .min(editGigTermsBodyPointOneAddressReferenceLatitudeMin)
+              .max(editGigTermsBodyPointOneAddressReferenceLatitudeMax),
+            longitude: zod
+              .number()
+              .min(editGigTermsBodyPointOneAddressReferenceLongitudeMin)
+              .max(editGigTermsBodyPointOneAddressReferenceLongitudeMax),
+          })
+          .optional()
+          .describe(
+            "Координаты исходного адреса из Geoapify до перемещения метки. Отсутствуют у точек без известного исходного адреса.",
+          ),
+      })
+      .nullable()
+      .describe(
+        "Подтверждённая точка WGS84. Для Geoapify обязательна атрибуция источника.",
+      )
+      .optional()
+      .describe(
+        "null очищает точку. Пропуск сохраняет её только при неизменных городе и адресе.",
+      ),
+    category: zod
+      .enum([
+        "repair",
+        "electrical",
+        "plumbing",
+        "cleaning",
+        "moving",
+        "delivery",
+        "retail",
+        "warehouse",
+        "events",
+        "other",
+      ])
+      .optional()
+      .describe(
+        "Код из GET /gig-categories. При создании отсутствие означает other; при правке или принятии старого предложения отсутствие сохраняет текущую категорию. Явный null, пустой или неизвестный код недопустим.",
+      ),
+    title: zod.string().min(1).max(editGigTermsBodyTitleMax),
+    description: zod.string().min(1).max(editGigTermsBodyDescriptionMax),
+    requirements: zod
+      .string()
+      .min(editGigTermsBodyRequirementsMin)
+      .max(editGigTermsBodyRequirementsMax)
+      .describe(
+        "Обязательное поле; пустая строка означает отсутствие дополнительных требований.",
+      ),
+    city: zod.string().min(1).max(editGigTermsBodyCityMax),
+    address: zod.string().min(1).max(editGigTermsBodyAddressMax),
+    startsAt: zod.iso
+      .datetime({ offset: true })
+      .regex(editGigTermsBodyStartsAtRegExp)
+      .describe(
+        "Будущее начало либо неизменённое текущее начало, даже если оно в прошлом.",
+      ),
+    endsAt: zod.iso
+      .datetime({ offset: true })
+      .regex(editGigTermsBodyEndsAtRegExp)
+      .describe("Строго позже startsAt."),
+    amountKopecks: zod
+      .int()
+      .min(1)
+      .max(editGigTermsBodyAmountKopecksMax)
+      .describe(
+        "Фиксированная сумма за всё задание, RUB в копейках (не ставка за час).",
+      ),
+    termsVersion: zod.int().min(1),
+  })
+  .describe("Отсутствующие параметры оплаты сохраняют действующие значения.");
 
 export const editGigTermsResponsePointOneLatitudeMin = -90;
 export const editGigTermsResponsePointOneLatitudeMax = 90;
@@ -6163,6 +6361,15 @@ export const editGigTermsResponseMyApplicationOneUpdatedAtRegExp = new RegExp(
 );
 
 export const EditGigTermsResponse = zod.object({
+  paymentTiming: zod
+    .enum(["by_agreement", "before_work", "after_work", "advance_and_balance"])
+    .optional()
+    .describe("Срок расчёта напрямую между сторонами."),
+  paymentMethod: zod
+    .enum(["by_agreement", "cash", "bank_transfer"])
+    .optional()
+    .describe("Согласованный способ расчёта напрямую между сторонами."),
+  requiresSelfEmployed: zod.boolean().optional(),
   workStage: zod
     .enum(["assigned", "arrived", "started"])
     .optional()
@@ -6264,6 +6471,25 @@ export const EditGigTermsResponse = zod.object({
       id: zod.uuid(),
       termsVersion: zod.int().min(1),
       terms: zod.object({
+        paymentTiming: zod
+          .enum([
+            "by_agreement",
+            "before_work",
+            "after_work",
+            "advance_and_balance",
+          ])
+          .optional()
+          .describe("Срок расчёта напрямую между сторонами."),
+        paymentMethod: zod
+          .enum(["by_agreement", "cash", "bank_transfer"])
+          .optional()
+          .describe("Согласованный способ расчёта напрямую между сторонами."),
+        requiresSelfEmployed: zod
+          .boolean()
+          .optional()
+          .describe(
+            "Заказчику нужен исполнитель со статусом самозанятого и чеком НПД.",
+          ),
         point: zod
           .object({
             latitude: zod
@@ -6754,6 +6980,15 @@ export const confirmApplicationTermsResponseMyApplicationOneUpdatedAtRegExp =
   );
 
 export const ConfirmApplicationTermsResponse = zod.object({
+  paymentTiming: zod
+    .enum(["by_agreement", "before_work", "after_work", "advance_and_balance"])
+    .optional()
+    .describe("Срок расчёта напрямую между сторонами."),
+  paymentMethod: zod
+    .enum(["by_agreement", "cash", "bank_transfer"])
+    .optional()
+    .describe("Согласованный способ расчёта напрямую между сторонами."),
+  requiresSelfEmployed: zod.boolean().optional(),
   workStage: zod
     .enum(["assigned", "arrived", "started"])
     .optional()
@@ -6865,6 +7100,25 @@ export const ConfirmApplicationTermsResponse = zod.object({
       id: zod.uuid(),
       termsVersion: zod.int().min(1),
       terms: zod.object({
+        paymentTiming: zod
+          .enum([
+            "by_agreement",
+            "before_work",
+            "after_work",
+            "advance_and_balance",
+          ])
+          .optional()
+          .describe("Срок расчёта напрямую между сторонами."),
+        paymentMethod: zod
+          .enum(["by_agreement", "cash", "bank_transfer"])
+          .optional()
+          .describe("Согласованный способ расчёта напрямую между сторонами."),
+        requiresSelfEmployed: zod
+          .boolean()
+          .optional()
+          .describe(
+            "Заказчику нужен исполнитель со статусом самозанятого и чеком НПД.",
+          ),
         point: zod
           .object({
             latitude: zod
@@ -7387,6 +7641,15 @@ export const acceptGigChangeResponseMyApplicationOneUpdatedAtRegExp =
   );
 
 export const AcceptGigChangeResponse = zod.object({
+  paymentTiming: zod
+    .enum(["by_agreement", "before_work", "after_work", "advance_and_balance"])
+    .optional()
+    .describe("Срок расчёта напрямую между сторонами."),
+  paymentMethod: zod
+    .enum(["by_agreement", "cash", "bank_transfer"])
+    .optional()
+    .describe("Согласованный способ расчёта напрямую между сторонами."),
+  requiresSelfEmployed: zod.boolean().optional(),
   workStage: zod
     .enum(["assigned", "arrived", "started"])
     .optional()
@@ -7488,6 +7751,25 @@ export const AcceptGigChangeResponse = zod.object({
       id: zod.uuid(),
       termsVersion: zod.int().min(1),
       terms: zod.object({
+        paymentTiming: zod
+          .enum([
+            "by_agreement",
+            "before_work",
+            "after_work",
+            "advance_and_balance",
+          ])
+          .optional()
+          .describe("Срок расчёта напрямую между сторонами."),
+        paymentMethod: zod
+          .enum(["by_agreement", "cash", "bank_transfer"])
+          .optional()
+          .describe("Согласованный способ расчёта напрямую между сторонами."),
+        requiresSelfEmployed: zod
+          .boolean()
+          .optional()
+          .describe(
+            "Заказчику нужен исполнитель со статусом самозанятого и чеком НПД.",
+          ),
         point: zod
           .object({
             latitude: zod
@@ -7983,6 +8265,15 @@ export const rejectGigChangeResponseMyApplicationOneUpdatedAtRegExp =
   );
 
 export const RejectGigChangeResponse = zod.object({
+  paymentTiming: zod
+    .enum(["by_agreement", "before_work", "after_work", "advance_and_balance"])
+    .optional()
+    .describe("Срок расчёта напрямую между сторонами."),
+  paymentMethod: zod
+    .enum(["by_agreement", "cash", "bank_transfer"])
+    .optional()
+    .describe("Согласованный способ расчёта напрямую между сторонами."),
+  requiresSelfEmployed: zod.boolean().optional(),
   workStage: zod
     .enum(["assigned", "arrived", "started"])
     .optional()
@@ -8084,6 +8375,25 @@ export const RejectGigChangeResponse = zod.object({
       id: zod.uuid(),
       termsVersion: zod.int().min(1),
       terms: zod.object({
+        paymentTiming: zod
+          .enum([
+            "by_agreement",
+            "before_work",
+            "after_work",
+            "advance_and_balance",
+          ])
+          .optional()
+          .describe("Срок расчёта напрямую между сторонами."),
+        paymentMethod: zod
+          .enum(["by_agreement", "cash", "bank_transfer"])
+          .optional()
+          .describe("Согласованный способ расчёта напрямую между сторонами."),
+        requiresSelfEmployed: zod
+          .boolean()
+          .optional()
+          .describe(
+            "Заказчику нужен исполнитель со статусом самозанятого и чеком НПД.",
+          ),
         point: zod
           .object({
             latitude: zod
@@ -8582,6 +8892,15 @@ export const withdrawGigChangeResponseMyApplicationOneUpdatedAtRegExp =
   );
 
 export const WithdrawGigChangeResponse = zod.object({
+  paymentTiming: zod
+    .enum(["by_agreement", "before_work", "after_work", "advance_and_balance"])
+    .optional()
+    .describe("Срок расчёта напрямую между сторонами."),
+  paymentMethod: zod
+    .enum(["by_agreement", "cash", "bank_transfer"])
+    .optional()
+    .describe("Согласованный способ расчёта напрямую между сторонами."),
+  requiresSelfEmployed: zod.boolean().optional(),
   workStage: zod
     .enum(["assigned", "arrived", "started"])
     .optional()
@@ -8685,6 +9004,25 @@ export const WithdrawGigChangeResponse = zod.object({
       id: zod.uuid(),
       termsVersion: zod.int().min(1),
       terms: zod.object({
+        paymentTiming: zod
+          .enum([
+            "by_agreement",
+            "before_work",
+            "after_work",
+            "advance_and_balance",
+          ])
+          .optional()
+          .describe("Срок расчёта напрямую между сторонами."),
+        paymentMethod: zod
+          .enum(["by_agreement", "cash", "bank_transfer"])
+          .optional()
+          .describe("Согласованный способ расчёта напрямую между сторонами."),
+        requiresSelfEmployed: zod
+          .boolean()
+          .optional()
+          .describe(
+            "Заказчику нужен исполнитель со статусом самозанятого и чеком НПД.",
+          ),
         point: zod
           .object({
             latitude: zod

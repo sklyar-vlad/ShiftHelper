@@ -7,6 +7,10 @@ import {
   formatDuration,
 } from "@/shared/lib/dates";
 import { useGigCategories } from "@/entities/gig/GigCategory";
+import {
+  paymentMethodLabels,
+  paymentTimingLabels,
+} from "@/entities/gig/paymentTerms";
 import { CityInput } from "@/shared/ui/CityInput";
 import { useSession } from "@/shared/model/session";
 import { useUnsavedChanges } from "@/shared/ui/useUnsavedChanges";
@@ -20,6 +24,8 @@ import {
   type Gig,
   type GigPoint,
   type CategoryCode,
+  type PaymentMethod,
+  type PaymentTiming,
   getGetGigQueryKey,
   getGetCurrentUserQueryKey,
   type CurrentUser,
@@ -57,7 +63,23 @@ type Name = (typeof fields)[number]["name"];
 type Values = Record<Name, string> & {
   category: CategoryCode;
   point: GigPoint;
+  paymentTiming: PaymentTiming;
+  paymentMethod: PaymentMethod;
+  requiresSelfEmployed: boolean;
 };
+
+const paymentSelects = [
+  {
+    name: "paymentTiming",
+    label: "Когда оплатить",
+    options: paymentTimingLabels,
+  },
+  {
+    name: "paymentMethod",
+    label: "Способ оплаты",
+    options: paymentMethodLabels,
+  },
+] as const;
 
 export function parseRubles(value: string): number | null {
   if (!/^\d{1,9}([.,]\d{1,2})?$/.test(value.trim())) return null;
@@ -121,6 +143,9 @@ export function GigForm({
           startsAt: localDate(gig.startsAt),
           endsAt: localDate(gig.endsAt),
           amount: `${Math.floor(gig.amountKopecks / 100)},${String(gig.amountKopecks % 100).padStart(2, "0")}`,
+          paymentTiming: gig.paymentTiming ?? "by_agreement",
+          paymentMethod: gig.paymentMethod ?? "by_agreement",
+          requiresSelfEmployed: gig.requiresSelfEmployed ?? false,
         }
       : {
           category: "other",
@@ -133,6 +158,9 @@ export function GigForm({
           startsAt: "",
           endsAt: "",
           amount: "",
+          paymentTiming: "by_agreement",
+          paymentMethod: "by_agreement",
+          requiresSelfEmployed: false,
         },
   });
   function placeTextChanged(
@@ -243,7 +271,11 @@ export function GigForm({
         );
         matched = true;
       }
-      for (const { name } of fields) {
+      for (const name of [
+        ...fields.map((field) => field.name),
+        ...paymentSelects.map((field) => field.name),
+        "requiresSelfEmployed",
+      ] as const) {
         const text =
           serverFields?.[name === "amount" ? "amountKopecks" : name]?.[0];
         if (text) {
@@ -560,6 +592,53 @@ export function GigForm({
               </div>
             );
           })}
+          <fieldset className="gig-payment">
+            <legend>Условия оплаты</legend>
+            <div className="gig-payment-options">
+              {paymentSelects.map(({ name, label, options }) => (
+                <div className="form-field" key={name}>
+                  <label htmlFor={name}>{label}</label>
+                  <select
+                    id={name}
+                    aria-invalid={!!errors[name]}
+                    aria-describedby={
+                      errors[name] ? `${name}-error` : undefined
+                    }
+                    {...register(name)}
+                  >
+                    {Object.entries(options).map(([value, text]) => (
+                      <option key={value} value={value}>
+                        {text}
+                      </option>
+                    ))}
+                  </select>
+                  {errors[name] && (
+                    <p className="field-error" id={`${name}-error`}>
+                      {errors[name]?.message}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+            <label className="gig-payment-receipt">
+              <input
+                type="checkbox"
+                aria-invalid={!!errors.requiresSelfEmployed}
+                aria-describedby={
+                  errors.requiresSelfEmployed
+                    ? "requiresSelfEmployed-error"
+                    : undefined
+                }
+                {...register("requiresSelfEmployed")}
+              />
+              Нужен самозанятый с чеком
+            </label>
+            {errors.requiresSelfEmployed && (
+              <p className="field-error" id="requiresSelfEmployed-error">
+                {errors.requiresSelfEmployed.message}
+              </p>
+            )}
+          </fieldset>
           <p className="small muted">
             Сумма указана за всё задание. Даты вводятся в вашем часовом поясе.
           </p>
