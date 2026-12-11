@@ -51,6 +51,11 @@ export const registerBodyPasswordMin = 8;
 export const registerBodyPasswordMax = 128;
 
 export const RegisterBody = zod.object({
+  consentVersion: zod
+    .enum(["2026-12-11"])
+    .describe(
+      "Редакция отдельного согласия на обработку персональных данных, которую пользователь подтвердил.",
+    ),
   name: zod.string().min(1).max(registerBodyNameMax),
   email: zod
     .email()

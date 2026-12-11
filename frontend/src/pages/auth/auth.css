@@ -268,3 +268,24 @@
     gap: 6px;
   }
 }
+.registration-consent label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.registration-consent input {
+  margin: 3px 0 0;
+  flex: none;
+  accent-color: var(--green-dark);
+}
+
+.legal-document {
+  max-width: 760px;
+  margin-inline: auto;
+  line-height: 1.6;
+}
+
+.legal-document section {
+  margin-block: 24px;
+}

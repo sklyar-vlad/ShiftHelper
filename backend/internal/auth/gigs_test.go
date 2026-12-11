@@ -45,7 +45,7 @@ func TestGigPublicationAndCancellation(t *testing.T) {
 	var cookies []*http.Cookie
 	var accounts []auth.User
 	for i, role := range []string{"customer", "customer", "worker"} {
-		data, err := json.Marshal(map[string]string{"name": role, "email": []string{"owner@example.test", "other@example.test", "worker@example.test"}[i], "password": "test-password-123", "role": role})
+		data, err := json.Marshal(map[string]string{"name": role, "email": []string{"owner@example.test", "other@example.test", "worker@example.test"}[i], "password": "test-password-123", "role": role, "consentVersion": auth.PrivacyConsentVersion})
 		if err != nil {
 			t.Fatal(err)
 		}
