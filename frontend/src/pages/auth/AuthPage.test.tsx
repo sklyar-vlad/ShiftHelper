@@ -50,10 +50,14 @@ it.each(["login", "register"] as const)(
     );
     mount(mode);
     await screen.findByLabelText("Email");
-    if (mode === "register")
+    if (mode === "register") {
+      fireEvent.click(
+        screen.getByLabelText("Даю согласие на обработку персональных данных"),
+      );
       fireEvent.change(screen.getByLabelText("Ваше имя"), {
         target: { value: "Алексей" },
       });
+    }
     fireEvent.change(screen.getByLabelText("Email"), {
       target: { value: "alex@example.test" },
     });
@@ -122,6 +126,14 @@ it("shows an occupied email and preserves ordinary fields", async () => {
   fireEvent.change(screen.getByLabelText("Пароль"), {
     target: { value: "test-password" },
   });
+  const form = screen.getByRole("form", { name: "Создать аккаунт" });
+  fireEvent.submit(form);
+  await screen.findByText(
+    "Подтвердите согласие на обработку персональных данных.",
+  );
+  fireEvent.click(
+    screen.getByLabelText("Даю согласие на обработку персональных данных"),
+  );
   fireEvent.click(screen.getByLabelText(/Нужна помощь/));
   fireEvent.submit(screen.getByRole("form", { name: "Создать аккаунт" }));
   await screen.findByText(/Этот email уже зарегистрирован/);

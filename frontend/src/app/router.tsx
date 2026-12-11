@@ -3,6 +3,7 @@ import { HomePage } from "@/pages/home/HomePage";
 import { AppLayout } from "@/widgets/layout/AppLayout";
 import { AccountPage } from "@/pages/account/AccountPage";
 import { AuthPage } from "@/pages/auth/AuthPage";
+import { LegalPage } from "@/pages/auth/LegalPage";
 import { RequireUser } from "@/shared/ui/RequireUser";
 import { StatusPanel } from "@/shared/ui/StatusPanel";
 import { CatalogPage } from "@/pages/catalog/CatalogPage";
@@ -15,6 +16,9 @@ export const router = createBrowserRouter([
     Component: AppLayout,
     children: [
       { index: true, Component: HomePage },
+      { path: "privacy", element: <LegalPage document="privacy" /> },
+      { path: "privacy/consent", element: <LegalPage document="consent" /> },
+      { path: "rules", element: <LegalPage document="rules" /> },
       {
         path: "catalog",
         Component: CatalogPage,

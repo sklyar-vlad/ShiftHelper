@@ -129,6 +129,11 @@ func TestMVPMigration(t *testing.T) {
 		t.Fatalf("valid lifecycle: %v", err)
 	}
 	run("down")
+	var consent string
+	if err := pool.QueryRow(ctx, "SELECT privacy_consent_version FROM users LIMIT 1").Scan(&consent); err == nil {
+		t.Fatal("privacy consent column was not removed")
+	}
+	run("down")
 	var paymentColumnsRemoved bool
 	if err := pool.QueryRow(ctx, `SELECT NOT EXISTS (
 		SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = 'gigs'
@@ -167,6 +172,7 @@ func TestMVPMigration(t *testing.T) {
 		FROM gigs WHERE title = 'Legacy cancellation'`).Scan(&legacyCancellation); err != nil || !legacyCancellation {
 		t.Fatalf("legacy cancellation was not preserved: %v", err)
 	}
+	run("down")
 	run("down")
 	run("down")
 	run("down")
