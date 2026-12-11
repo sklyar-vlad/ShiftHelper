@@ -129,6 +129,7 @@ async function register(page, name, role) {
   await page.getByLabel("Ваше имя", { exact: true }).fill(name);
   await page.getByLabel("Email", { exact: true }).fill(credentials.email);
   await page.getByLabel("Пароль", { exact: true }).fill(credentials.password);
+  await page.getByLabel("Даю согласие на обработку персональных данных").check();
   await button(page, "Создать аккаунт").click();
   await page.waitForURL("**/profile");
   return credentials;

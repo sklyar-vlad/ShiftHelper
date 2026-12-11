@@ -1413,7 +1413,12 @@ components:
       - email
       - password
       - role
+      - consentVersion
       properties:
+        consentVersion:
+          type: string
+          enum: ["2026-12-11"]
+          description: Редакция отдельного согласия на обработку персональных данных, которую пользователь подтвердил.
         name:
           type: string
           minLength: 1

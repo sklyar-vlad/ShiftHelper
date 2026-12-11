@@ -46,6 +46,15 @@ export function SiteFooter({ role }: { role?: "worker" | "customer" }) {
             <a className="footer-docs" href="/docs/swagger.html">
               Документация API
             </a>
+            <Link className="footer-docs" to="/privacy">
+              Политика обработки данных
+            </Link>
+            <Link className="footer-docs" to="/privacy/consent">
+              Согласие на обработку данных
+            </Link>
+            <Link className="footer-docs" to="/rules">
+              Правила использования
+            </Link>
           </section>
         </div>
         <p className="footer-copyright">

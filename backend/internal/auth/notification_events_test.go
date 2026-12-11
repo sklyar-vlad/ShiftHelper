@@ -11,6 +11,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/sklyar-vlad/ShiftHelper/backend/internal/auth"
 	"github.com/sklyar-vlad/ShiftHelper/backend/internal/gigs"
 	"github.com/sklyar-vlad/ShiftHelper/backend/internal/handler"
 	"github.com/sklyar-vlad/ShiftHelper/backend/internal/notifications"
@@ -49,7 +50,7 @@ func TestGigNotificationEvents(t *testing.T) {
 	for index, role := range []string{"customer", "worker", "worker", "worker"} {
 		res := send("POST", "/auth/register", nil, map[string]string{
 			"name": fmt.Sprintf("Пользователь %d", index), "email": fmt.Sprintf("event-%d@example.test", index),
-			"role": role, "password": "demo-test-notifications",
+			"role": role, "password": "demo-test-notifications", "consentVersion": auth.PrivacyConsentVersion,
 		}, 201)
 		cookies = append(cookies, res.Result().Cookies()[0])
 	}

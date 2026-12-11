@@ -212,7 +212,19 @@ export interface CurrentUser {
   createdAt: string;
 }
 
+/**
+ * Редакция отдельного согласия на обработку персональных данных, которую пользователь подтвердил.
+ */
+export type RegisterRequestConsentVersion =
+  (typeof RegisterRequestConsentVersion)[keyof typeof RegisterRequestConsentVersion];
+
+export const RegisterRequestConsentVersion = {
+  "2026-12-11": "2026-12-11",
+} as const;
+
 export interface RegisterRequest {
+  /** Редакция отдельного согласия на обработку персональных данных, которую пользователь подтвердил. */
+  consentVersion: RegisterRequestConsentVersion;
   /**
    * @minLength 1
    * @maxLength 100

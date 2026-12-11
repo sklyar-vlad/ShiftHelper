@@ -84,11 +84,14 @@ func scanUser(row pgx.Row, extra ...any) (User, error) {
 	return user, err
 }
 
+const PrivacyConsentVersion = "2026-12-11"
+
 func (h *Handler) register(c *gin.Context) {
 	var input struct {
 		credentials
-		Name string `json:"name"`
-		Role string `json:"role"`
+		Name           string `json:"name"`
+		Role           string `json:"role"`
+		ConsentVersion string `json:"consentVersion"`
 	}
 	if !httpapi.DecodeJSON(c, &input, 4096) {
 		return
@@ -102,6 +105,9 @@ func (h *Handler) register(c *gin.Context) {
 	if input.Role != "customer" && input.Role != "worker" {
 		fields["role"] = []string{"Выберите заказчика или исполнителя."}
 	}
+	if input.ConsentVersion != PrivacyConsentVersion {
+		fields["consentVersion"] = []string{"Подтвердите согласие на обработку персональных данных в актуальной редакции."}
+	}
 	if httpapi.ValidationError(c, fields) {
 		return
 	}
@@ -113,9 +119,9 @@ func (h *Handler) register(c *gin.Context) {
 		return
 	}
 	defer func() { _ = tx.Rollback(ctx) }()
-	user, err := scanUser(tx.QueryRow(ctx, `INSERT INTO users (email, password_hash, role, name)
-        VALUES ($1, $2, $3, $4) RETURNING id::text, email, name, bio, role, created_at, 0, NULL::float8, 0, contact, specialties`,
-		input.Email, passwordHash, input.Role, input.Name))
+	user, err := scanUser(tx.QueryRow(ctx, `INSERT INTO users (email, password_hash, role, name, privacy_consent_version, privacy_consent_at)
+        VALUES ($1, $2, $3, $4, $5, clock_timestamp()) RETURNING id::text, email, name, bio, role, created_at, 0, NULL::float8, 0, contact, specialties`,
+		input.Email, passwordHash, input.Role, input.Name, input.ConsentVersion))
 	var pgerr *pgconn.PgError
 	if errors.As(err, &pgerr) && pgerr.Code == "23505" {
 		httpapi.Fail(c, http.StatusConflict, "EMAIL_TAKEN", "Этот email уже зарегистрирован.")

@@ -65,7 +65,7 @@ func TestAuthentication(t *testing.T) {
 	}
 	password := "  пароль" + strings.Repeat("я", 90) + "  "
 	body := func(email, role string) string {
-		data, err := json.Marshal(map[string]string{"name": "  Алексей  ", "email": email, "password": password, "role": role})
+		data, err := json.Marshal(map[string]string{"name": "  Алексей  ", "email": email, "password": password, "role": role, "consentVersion": auth.PrivacyConsentVersion})
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -80,11 +80,19 @@ func TestAuthentication(t *testing.T) {
 	}
 	expect(send("GET", "/api/v1/me", "", nil), 401, "UNAUTHORIZED")
 	expect(send("GET", "/api/v1/me", "", &http.Cookie{Name: "shifthelper_session", Value: "forged"}), 401, "UNAUTHORIZED")
+	for _, version := range []string{"", "old"} {
+		invalid := strings.Replace(body("no-consent@example.test", "worker"), auth.PrivacyConsentVersion, version, 1)
+		expect(send("POST", "/api/v1/auth/register", invalid, nil), 400, "VALIDATION_ERROR")
+	}
 	var cookies []*http.Cookie
 	var users []auth.User
 	for _, role := range []string{"customer", "worker"} {
 		response := send("POST", "/api/v1/auth/register", body("  "+strings.ToUpper(role)+"@EXAMPLE.TEST  ", role), nil)
 		expect(response, 201, "")
+		var hasConsent bool
+		if err := pool.QueryRow(ctx, "SELECT privacy_consent_at IS NOT NULL AND privacy_consent_version = $1 FROM users WHERE email = $2", auth.PrivacyConsentVersion, role+"@example.test").Scan(&hasConsent); err != nil || !hasConsent {
+			t.Fatalf("registration consent was not recorded: %v", err)
+		}
 		cookie := response.Result().Cookies()[0]
 		if cookie.Name != "shifthelper_session" || !cookie.HttpOnly || cookie.Secure || cookie.Domain != "" ||
 			cookie.Path != "/" || cookie.SameSite != http.SameSiteLaxMode || cookie.MaxAge != 604800 {

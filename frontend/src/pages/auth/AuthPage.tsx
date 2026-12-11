@@ -10,9 +10,16 @@ import { ApiError } from "@/shared/api/http";
 import { useSession } from "@/shared/model/session";
 import { StatusPanel } from "@/shared/ui/StatusPanel";
 import { WorkPreview } from "@/shared/ui/WorkPreview";
+import { privacyConsentVersion } from "./LegalPage";
 import "./auth.css";
 
-type Fields = { name: string; email: string; password: string; role: Role };
+type Fields = {
+  name: string;
+  email: string;
+  password: string;
+  role: Role;
+  consentVersion: boolean;
+};
 
 export function AuthPage({ mode }: { mode: "login" | "register" }) {
   const creating = mode === "register";
@@ -57,6 +64,7 @@ export function AuthPage({ mode }: { mode: "login" | "register" }) {
             ...credentials,
             name: values.name.trim(),
             role: values.role,
+            consentVersion: privacyConsentVersion,
           })
         : await login(credentials);
       await session.signIn(user);
@@ -69,9 +77,9 @@ export function AuthPage({ mode }: { mode: "login" | "register" }) {
           { shouldFocus: true },
         );
       } else if (error instanceof ApiError && error.details?.fields) {
-        const names = (["name", "email", "password", "role"] as const).filter(
-          (name) => error.details?.fields?.[name]?.length,
-        );
+        const names = (
+          ["name", "email", "password", "role", "consentVersion"] as const
+        ).filter((name) => error.details?.fields?.[name]?.length);
         if (!names.length) setMessage(error.message);
         names.forEach((name, index) =>
           setError(
@@ -303,6 +311,43 @@ export function AuthPage({ mode }: { mode: "login" | "register" }) {
                 )
               )}
             </div>
+            {creating && (
+              <div className="registration-consent">
+                <p className="field-hint">
+                  Учебный стенд. Используйте демонстрационные данные.{" "}
+                  <Link to="/privacy" target="_blank" rel="noopener">
+                    Политика обработки данных
+                  </Link>
+                </p>
+                <label>
+                  <input
+                    type="checkbox"
+                    aria-invalid={!!errors.consentVersion}
+                    aria-describedby={
+                      errors.consentVersion ? "consent-error" : undefined
+                    }
+                    {...register("consentVersion", {
+                      required:
+                        "Подтвердите согласие на обработку персональных данных.",
+                    })}
+                  />
+                  Даю согласие на обработку персональных данных
+                </label>
+                <Link
+                  className="field-hint"
+                  to="/privacy/consent"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Открыть текст согласия
+                </Link>
+                {errors.consentVersion && (
+                  <p id="consent-error" className="field-error" role="alert">
+                    {errors.consentVersion.message}
+                  </p>
+                )}
+              </div>
+            )}
             {message && (
               <p className="notice notice-error" role="alert">
                 {message}
